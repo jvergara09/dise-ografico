@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOCTURA - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --negro: #0C0C0C;
+            --gris: #666666;
+            --cian: #00E5FF;
+            --morado: #6A0DAD;
+            --blanco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--negro);
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+        }
+
+        /* LEFT SIDE - BRANDING */
+        .left-side {
+            background: linear-gradient(135deg, rgba(106, 13, 173, 0.95) 0%, rgba(0, 229, 255, 0.95) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-side::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 60px,
+                    rgba(255, 255, 255, 0.03) 60px,
+                    rgba(255, 255, 255, 0.03) 120px
+                );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .brand-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 12px;
+            color: var(--blanco);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-tagline {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 6px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .brand-description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .decorative-line {
+            width: 80px;
+            height: 3px;
+            background: var(--blanco);
+            margin: 2rem auto;
+            opacity: 0.7;
+        }
+
+        /* RIGHT SIDE - FORM */
+        .right-side {
+            background: var(--negro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 440px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gris);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--cian);
+            transform: translateX(-5px);
+        }
+
+        .form-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--blanco);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--gris);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--blanco);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.95rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--blanco);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--cian);
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gris);
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--cian);
+        }
+
+        .forgot-link {
+            color: var(--cian);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            color: var(--morado);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--cian), var(--morado));
+            border: none;
+            border-radius: 8px;
+            color: var(--blanco);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--gris);
+            font-size: 0.85rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            padding: 0.85rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--blanco);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .signup-link {
+            text-align: center;
+            color: var(--gris);
+            font-size: 0.95rem;
+        }
+
+        .signup-link a {
+            color: var(--cian);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: var(--morado);
+        }
+
+        .message {
+            padding: 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .success-message {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--cian);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .left-side {
+                display: none;
+            }
+
+            .right-side {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-header h1 {
+                font-size: 2rem;
+            }
+
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LEFT SIDE - BRANDING -->
+    <div class="left-side">
+        <div class="brand-content">
+            <div class="brand-logo">NOCTURA</div>
+            <div class="brand-tagline">FASHION · CALIDAD</div>
+            <div class="decorative-line"></div>
+            <p class="brand-description">
+                Donde el estilo urbano se encuentra con la calidad premium. 
+                Únete a nuestra comunidad y descubre tu esencia.
+            </p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE - FORM -->
+    <div class="right-side">
+        <div class="form-container">
+            <a href="#" class="back-link" onclick="goBack()">
+                ← Volver al inicio
+            </a>
+
+            <div class="form-header">
+                <h1>Iniciar Sesión</h1>
+                <p>Ingresa tus credenciales para continuar</p>
+            </div>
+
+            <div class="message error-message" id="errorMessage"></div>
+            <div class="message success-message" id="successMessage"></div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Usuario o Email</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="Ingresa tu usuario o email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="Ingresa tu contraseña"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="options-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="submit-btn">Iniciar Sesión</button>
+            </form>
+
+            <div class="divider">
+                <span>O continúa con</span>
+            </div>
+
+            <div class="social-buttons">
+                <button class="social-btn" onclick="socialLogin('Google')">
+                    <span>🔍</span>
+                    Google
+                </button>
+                <button class="social-btn" onclick="socialLogin('Facebook')">
+                    <span>📘</span>
+                    Facebook
+                </button>
+            </div>
+
+            <div class="signup-link">
+                ¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate aquí</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const users = {
+            'demo': 'noctura123',
+            'admin': 'admin2025',
+            'test@noctura.com': 'test123'
+        };
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.toLowerCase();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+
+            if (users[username] && users[username] === password) {
+                successMsg.textContent = `✓ Bienvenido de vuelta, ${username}`;
+                successMsg.style.display = 'block';
+
+                if (remember) {
+                    localStorage.setItem('nocturaUser', username);
+                } else {
+                    sessionStorage.setItem('nocturaUser', username);
+                }
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                errorMsg.textContent = '✕ Usuario o contraseña incorrectos';
+                errorMsg.style.display = 'block';
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        }
+
+        function socialLogin(platform) {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.textContent = `Conectando con ${platform}...`;
+            successMsg.style.display = 'block';
+            
+            setTimeout(() => {
+                successMsg.textContent = `✓ Autenticación exitosa con ${platform}`;
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }, 1500);
+        }
+
+        function showRegister() {
+            alert('Función de registro en desarrollo.\n\nCredenciales de prueba:\n• Usuario: demo\n• Contraseña: noctura123');
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        window.addEventListener('load', () => {
+            document.getElementById('username').focus();
+        });
+
+        document.getElementById('username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('password').focus();
+            }
+        });
+    </script>
+</body>
+</html>

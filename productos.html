@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOCTURA - Productos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --negro: #0C0C0C;
+            --gris: #555555;
+            --cian: #00E5FF;
+            --morado: #6A0DAD;
+            --blanco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background: var(--negro);
+            color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(12, 12, 12, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav:hover {
+            border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.3));
+            transition: filter 0.3s ease;
+        }
+
+        .logo:hover img {
+            filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.6));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cian), var(--morado));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--cian);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .login-btn {
+            padding: 0.7rem 1.8rem;
+            background: linear-gradient(135deg, var(--morado), var(--cian));
+            border: none;
+            border-radius: 50px;
+            color: var(--blanco);
+            font-family: 'Oswald', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            font-family: 'Oswald', sans-serif;
+            color: var(--cian);
+            letter-spacing: 1px;
+        }
+
+        .logout-btn {
+            padding: 0.7rem 1.5rem;
+            background: rgba(85, 85, 85, 0.2);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 50px;
+            color: var(--blanco);
+            font-family: 'Oswald', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: rgba(255, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* HEADER */
+        .products-header {
+            padding-top: 140px;
+            padding-bottom: 4rem;
+            text-align: center;
+            background: var(--negro);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .products-header::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 60%);
+            animation: pulse-bg 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .products-header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4.5rem;
+            letter-spacing: 6px;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--cian) 0%, var(--morado) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .products-header p {
+            color: var(--gris);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PRODUCTS */
+        .products-section {
+            padding: 3rem 5% 6rem 5%;
+        }
+
+        .category-section {
+            margin-bottom: 5rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 3rem 0 3rem 0;
+        }
+
+        .category-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cian), transparent);
+            max-width: 200px;
+        }
+
+        .category-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--cian), var(--morado));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: rgba(85, 85, 85, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--cian), var(--morado), var(--cian));
+            background-size: 200% 200%;
+            border-radius: 20px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.4s ease;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 229, 255, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--cian), var(--morado));
+            color: var(--blanco);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(106, 13, 173, 0.2), rgba(0, 229, 255, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.15) 50%, transparent 70%);
+            top: 0;
+            left: -100%;
+            transition: left 0.6s ease;
+        }
+
+        .product-card:hover .product-image::before {
+            left: 100%;
+        }
+
+        .product-card:hover .product-image {
+            background: linear-gradient(135deg, rgba(106, 13, 173, 0.4), rgba(0, 229, 255, 0.4));
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 2rem;
+            background: rgba(12, 12, 12, 0.8);
+        }
+
+        .product-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            color: var(--blanco);
+        }
+
+        .product-desc {
+            color: var(--gris);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(12, 12, 12, 0.95);
+            padding: 3.5rem 5%;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+            text-align: center;
+        }
+
+        footer p {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+            color: var(--gris);
+            font-size: 0.95rem;
+        }
+
+        .tagline {
+            color: var(--cian);
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--gris);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--cian);
+            transform: translateY(-3px);
+        }
+
+        /* FLOATING PARTICLES */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--cian);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: float 8s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--cian);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(150px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .products-header h1 {
+                font-size: 3rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .product-image {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PARTICLES -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 55%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 85%; animation-delay: 5s;"></div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="imagen/logo.png" alt="NOCTURA">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">INICIO</a></li>
+            <li><a href="index.html#about">NOSOTROS</a></li>
+            <li><a href="productos.html">PRODUCTOS</a></li>
+            <li><a href="index.html#contact">CONTACTO</a></li>
+            <li><button class="login-btn" id="loginBtn" onclick="handleLoginClick()">INGRESAR</button></li>
+        </ul>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="products-header">
+        <h1>NUESTROS PRODUCTOS</h1>
+        <p>Descubre toda la colección NOCTURA</p>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products-section">
+        <!-- ROPA -->
+        <div class="category-section">
+            <div class="category-header">
+                <div class="category-line"></div>
+                <h2 class="category-title">ROPA</h2>
+                <div class="category-line"></div>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-badge">ICÓNICO</span>
+                    <div class="product-image">
+                        <img src="imagen/1.png" alt="NOCTURA TEE">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">NOCTURA TEE</h3>
+                        <p class="product-desc">Camiseta oversized con logo distintivo. Confeccionada en algodón premium, representa la esencia urbana de NOCTURA.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/2.png" alt="URBAN JACKET">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">URBAN JACKET</h3>
+                        <p class="product-desc">Chaqueta técnica con detalles reflectivos. Diseñada para destacar en la vida nocturna urbana con estilo.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/3.png" alt="CARGO PANTS">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">CARGO PANTS</h3>
+                        <p class="product-desc">Pantalones cargo con ajuste perfecto. La fusión ideal entre funcionalidad y diseño contemporáneo.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/4.png" alt="CREWNECK SWEATER">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">CREWNECK SWEATER</h3>
+                        <p class="product-desc">Sudadera premium con acabados de calidad superior. Confort y estilo en perfecta armonía.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="product-badge">ESENCIAL</span>
+                    <div class="product-image">
+                        <img src="imagen/5.png" alt="NOCTURA HOODIE">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">NOCTURA HOODIE</h3>
+                        <p class="product-desc">Hoodie urbano con diseño minimalista. Cada detalle pensado para máxima comodidad y estilo.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/6.png" alt="NOCTURA POLO">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">NOCTURA POLO</h3>
+                        <p class="product-desc">Polo de corte clásico con detalles modernos. Elegancia casual para cualquier ocasión.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ZAPATOS -->
+        <div class="category-section">
+            <div class="category-header">
+                <div class="category-line"></div>
+                <h2 class="category-title">CALZADO</h2>
+                <div class="category-line"></div>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-badge">NUEVO</span>
+                    <div class="product-image">
+                        <img src="imagen/7.png" alt="NOCTURA RUNNER">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">NOCTURA RUNNER</h3>
+                        <p class="product-desc">Zapatillas deportivas con suela de alta tracción. Perfectas para el día a día urbano.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/8.png" alt="URBAN BOOT">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">URBAN BOOT</h3>
+                        <p class="product-desc">Botas urbanas resistentes con acabado mate. Estilo y durabilidad en cada paso.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/9.png" alt="HIGH-TOP NOCTURA">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">HIGH-TOP NOCTURA</h3>
+                        <p class="product-desc">Zapatillas de caña alta con diseño exclusivo. Comodidad y estilo elevado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCESORIOS -->
+        <div class="category-section">
+            <div class="category-header">
+                <div class="category-line"></div>
+                <h2 class="category-title">ACCESORIOS</h2>
+                <div class="category-line"></div>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-badge">POPULAR</span>
+                    <div class="product-image">
+                        <img src="imagen/10.png" alt="NOCTURA CAP">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">NOCTURA CAP</h3>
+                        <p class="product-desc">Gorra con bordado exclusivo. El complemento perfecto para tu outfit urbano.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/11.png" alt="CROSSBODY BAG">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">CROSSBODY BAG</h3>
+                        <p class="product-desc">Bolso cruzado con compartimentos múltiples. Funcionalidad y estilo en movimiento.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/12.png" alt="URBAN BACKPACK">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">URBAN BACKPACK</h3>
+                        <p class="product-desc">Mochila espaciosa con protección para laptop. Diseñada para la vida urbana.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/13.png" alt="NOCTURA SHADES">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">NOCTURA SHADES</h3>
+                        <p class="product-desc">Lentes de sol con protección UV completa. Estilo que protege tu mirada.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/14.png" alt="URBAN WATCH">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">URBAN WATCH</h3>
+                        <p class="product-desc">Reloj minimalista resistente al agua. Elegancia atemporal en tu muñeca.</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagen/15.png" alt="LEATHER WALLET">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">LEATHER WALLET</h3>
+                        <p class="product-desc">Cartera de cuero premium con compartimentos. Sofisticación en cada detalle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>NOCTURA © 2025 - FASHION · CALIDAD · ESTILO</p>
+        <p class="tagline">Crea tu estilo. Brilla en la oscuridad.</p>
+        <div class="social-links">
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="TikTok">🎵</a>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de sesión sincronizado
+        function checkLoginStatus() {
+            const userLocal = localStorage.getItem('nocturaUser');
+            const userSession = sessionStorage.getItem('nocturaUser');
+            const user = userLocal || userSession;
+            
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (user && loginBtn) {
+                loginBtn.outerHTML = `
+                    <div class="user-menu">
+                        <span class="user-name">👤 ${user.toUpperCase()}</span>
+                        <button class="logout-btn" onclick="handleLogout()">SALIR</button>
+                    </div>
+                `;
+            }
+        }
+
+        function handleLoginClick() {
+            window.location.href = 'login.html';
+        }
+
+        function handleLogout() {
+            if (confirm('¿Estás seguro que deseas cerrar sesión?')) {
+                localStorage.removeItem('nocturaUser');
+                sessionStorage.removeItem('nocturaUser');
+                location.reload();
+            }
+        }
+
+        // Verificar sesión al cargar
+        document.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+        // Detectar cambios de sesión
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'nocturaUser') {
+                checkLoginStatus();
+            }
+        });
+    </script>
+</body>
+</html>
